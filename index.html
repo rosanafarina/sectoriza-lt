@@ -35,6 +35,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 button.enlace{display:inline-flex;align-items:center;min-height:36px;padding:4px 2px}
 .loc-pie .enlace,.cola .enlace,#proy-borrar,.plegar-todo .enlace{min-height:40px;padding:6px 6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nube{border-top:1px solid var(--linea);margin-top:14px;padding-top:12px}.nube-tit{font-size:15px;margin:0 0 4px;color:var(--azul)}
+.nube-fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.nube-fila input{font:inherit;padding:8px 10px;border:1px solid var(--linea);border-radius:4px;min-width:240px;flex:1;max-width:360px}
+.nube-msg{margin-top:6px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cinta-nube{margin-left:8px;padding-left:8px;border-left:1px solid #9AA5AD}.cinta-nube.n-guarda{color:#5C666E}.cinta-nube.n-ok{color:#1E6B3A}.cinta-nube.n-error{color:#B3261E;font-weight:600}
 </style>
 <style>.logo{width:auto}@media (max-width:600px){.logo{height:16px!important}}@media (max-width:400px){.logo{height:13px!important;padding-right:6px}}</style>
 </head>
@@ -90,7 +94,7 @@ main{max-width:1120px;margin:0 auto;padding:32px 24px 96px}
     <div class="usuario" id="usuario" hidden><span id="usuario-nombre">Técnico de ejemplo</span><div class="herr" id="herr"><button class="ico" id="h-lapiz" type="button" title="Editar datos de cliente" aria-label="Editar datos de cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button><button class="ico" id="h-abrir" type="button" title="Abrir archivo" aria-label="Abrir archivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></svg></button><button class="ico" id="h-guardar" type="button" title="Guardar" aria-label="Guardar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z"/></svg></button><button class="ico" id="h-borrar" type="button" title="Borrar esta sectorización" aria-label="Borrar esta sectorización"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button><div class="menu-w"><button class="ico" id="h-mas" type="button" title="Más opciones" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false" aria-controls="h-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><div class="menu" id="h-menu" role="menu" hidden><button type="button" role="menuitem" id="m-exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>Exportar trabajo (.SECTORIZALT)</button><hr><button type="button" role="menuitem" id="m-como"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.4V7l-4-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.4l2-2H5V5h10v4H5v0h12V5.8l2 2V14.4zM12 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm9.7 2.3-1-1a1 1 0 0 0-1.4 0L15 18.6V21h2.4l4.3-4.3a1 1 0 0 0 0-1.4z"/></svg>Guardar como…</button><button type="button" role="menuitem" id="m-abrir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></svg>Abrir trabajo (.SECTORIZALT)…</button><button type="button" role="menuitem" id="m-word" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM7.5 12h1.3l.9 4 1-4h1.1l1 4 .9-4h1.3l-1.6 6h-1.2l-1-3.9-1 3.9H9.1z"/></svg>Exportar a Word para editar</button><button type="button" role="menuitem" id="m-iword" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Importar cambios del Word</button><hr class="solo-movil-hr"><button type="button" role="menuitem" id="m-salir" class="solo-movil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.1 15.6 11.5 17l5-5-5-5-1.4 1.4 2.6 2.6H3v2h9.7l-2.6 2.6zM19 3H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>Salir</button><hr><button type="button" role="menuitem" id="m-legal-b" data-legal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg>Aviso de propiedad y condiciones de uso</button><p class="menu-nota" id="m-nota" hidden></p></div></div></div><button class="enlace" id="salir">Salir</button></div>
   </div>
 </header>
-<div class="cinta"><div><span>Prototipo con datos de ejemplo. Versión de entrega: los criterios internos de INGESPAS llevan valores ficticios de ejemplo.</span> <span class="cinta-der" id="cinta-der" hidden><span id="cinta-proy" class="cinta-proy"></span></span></div>
+<div class="cinta"><div><span>Prototipo con datos de ejemplo. Versión de entrega: los criterios internos de INGESPAS llevan valores ficticios de ejemplo.</span> <span class="cinta-der" id="cinta-der" hidden><span id="cinta-proy" class="cinta-proy"></span><span id="cinta-nube" class="cinta-nube" role="status" aria-live="polite" hidden></span></span></div>
 </div>
 </div>
 
@@ -200,6 +204,15 @@ main{max-width:1120px;margin:0 auto;padding:32px 24px 96px}
       <button class="btn-s" id="proy-abrir" type="button">Abrir</button>
       <button class="enlace" id="proy-borrar" type="button" style="font-weight:400">Eliminar</button>
       <p class="apoyo" id="proy-resumen"></p>
+    </div>
+    <div class="nube" id="nube" hidden>
+      <h3 class="nube-tit">Guardar en la nube</h3>
+      <form id="nube-form" class="nube-form" novalidate>
+        <p class="apoyo">Entra con tu email para guardar los proyectos en el servidor y abrirlos desde otro ordenador. Te llegará un enlace de acceso; no hace falta contraseña.</p>
+        <div class="nube-fila"><label class="sr" for="nube-email">Email</label><input type="email" id="nube-email" autocomplete="email" placeholder="tu@email.com"><button class="btn" id="nube-enviar" type="submit">Enviar enlace de acceso</button></div>
+      </form>
+      <div id="nube-dentro" hidden><p class="apoyo" id="nube-quien"></p><div class="nube-fila"><button class="btn" id="nube-sinc" type="button">Sincronizar ahora</button><button class="enlace" id="nube-salir" type="button">Salir de la nube</button></div></div>
+      <p class="apoyo nube-msg" id="nube-msg" role="status" aria-live="polite"></p>
     </div>
   </div>
 
@@ -2176,6 +2189,102 @@ details ul{margin:0;padding-left:18px}details li{margin-top:4px}
   }
   window.addEventListener("hashchange",ruta);
   pintaMarco();ruta();
+
+  /* ---------- Nube (Supabase): proyectos guardados también en el servidor ---------- */
+  (function(){
+    var URLN="https://jjpoyjltdjvefbgtuhts.supabase.co",KEYN="sb_publishable_E5AncaNK4c84n5Jnp_lRig_34uGYqhj";
+    var VUELTA="https://rosanafarina.github.io/sectoriza-lt/";
+    var activa=/github\.io$/.test(location.hostname)||/[?&]nube=1/.test(location.search);
+    var caja=$("nube");if(!activa){if(caja)caja.hidden=true;return;}
+    caja.hidden=false;
+    var sb=null,usuario=null,desdeNube=false,cola={},tiempo=null,estadoN="",horaN="";
+    var MAPA="sectoriza-lt-nube";
+    function mapa(){try{return JSON.parse(localStorage.getItem(MAPA)||"{}");}catch(e){return {};}}
+    function ponMapa(m){try{localStorage.setItem(MAPA,JSON.stringify(m));}catch(e){}}
+    function hh(){var d=new Date(),p=function(n){return (n<10?"0":"")+n;};return p(d.getHours())+":"+p(d.getMinutes());}
+    /* aviso junto al proyecto en la cinta: guardando / guardado / error */
+    function aviso(est){estadoN=est;if(est==="ok")horaN=hh();var c=$("cinta-nube");if(!c)return;
+      c.className="cinta-nube n-"+est;c.hidden=!usuario||!estado.proyecto;
+      c.textContent=est==="guarda"?"Guardando en la nube…":est==="ok"?"Guardado en la nube a las "+horaN:est==="error"?"Error al guardar en la nube: guardado solo en este navegador":"";}
+    var _pc=pintaCinta;pintaCinta=function(a){_pc(a);aviso(estadoN);};
+    function pinta(msg){
+      var f=$("nube-form"),d=$("nube-dentro");
+      f.hidden=!!usuario;d.hidden=!usuario;
+      if(usuario)$("nube-quien").textContent="Nube conectada: "+usuario.email+". Tus proyectos se guardan en el servidor y en este navegador, y puedes abrirlos desde otro ordenador entrando con el mismo email.";
+      $("nube-msg").textContent=msg||"";
+    }
+    /* subir un proyecto (crea la fila o la actualiza) */
+    function sube(x){
+      var m=mapa(),fila={nombre:x.nombre||"Proyecto sin nombre",datos:x,actualizado:new Date(x.guardado||Date.now()).toISOString()};
+      var hazInsert=function(){return sb.from("proyectos").insert(fila).select("id").single().then(function(r){if(r.error)throw r.error;var m2=mapa();m2[x.id]=r.data.id;ponMapa(m2);});};
+      if(!m[x.id])return hazInsert();
+      return sb.from("proyectos").update(fila).eq("id",m[x.id]).select("id").then(function(r){if(r.error)throw r.error;if(!r.data||!r.data.length)return hazInsert();});
+    }
+    function borra(id){var m=mapa(),u=m[id];if(!u)return Promise.resolve();delete m[id];ponMapa(m);return sb.from("proyectos").delete().eq("id",u).then(function(r){if(r.error)throw r.error;});}
+    function vacia(){
+      if(!usuario){cola={};return;}
+      var tareas=Object.keys(cola).map(function(k){return cola[k];});cola={};if(!tareas.length)return;
+      aviso("guarda");
+      var hechas=0,p=Promise.resolve();tareas.forEach(function(t){p=p.then(t).then(function(){hechas++;});});
+      p.then(function(){aviso("ok");},function(e){
+        aviso("error");tareas.slice(hechas).forEach(function(t,i){cola["r"+Date.now()+"-"+i]=t;});
+        clearTimeout(tiempo);tiempo=setTimeout(vacia,15000);try{console.warn("nube",e);}catch(_){}});
+    }
+    function programa(){clearTimeout(tiempo);tiempo=setTimeout(vacia,1200);}
+    /* cada vez que la app escribe la lista de proyectos, se sube lo que ha cambiado y se borra lo eliminado */
+    var _ep=escribeProyectos;escribeProyectos=function(L){
+      var antes={};leeProyectos().forEach(function(x){antes[x.id]=x;});
+      _ep(L);if(desdeNube||!usuario)return;
+      var hay=false;
+      L.forEach(function(x){var a=antes[x.id];if(!a||a.guardado!==x.guardado||!mapa()[x.id]){cola["s"+x.id]=function(){return sube(x);};hay=true;}delete antes[x.id];});
+      Object.keys(antes).forEach(function(id){cola["b"+id]=function(){return borra(id);};hay=true;});
+      if(hay){aviso("guarda");programa();}
+    };
+    /* al entrar: se traen los proyectos del servidor y se suben los que solo están en este navegador */
+    function sincroniza(){
+      if(!usuario)return;aviso("guarda");pinta("Sincronizando…");
+      sb.from("proyectos").select("id,datos,actualizado").then(function(r){
+        if(r.error)throw r.error;
+        var m=mapa(),L=leeProyectos(),porId={};L.forEach(function(x){porId[x.id]=x;});
+        var nuevos=0,traidos={};
+        (r.data||[]).forEach(function(f){var x=f.datos;if(!x||!x.id)return;m[x.id]=f.id;traidos[x.id]=1;
+          var loc=porId[x.id];if(!loc||(x.guardado||0)>(loc.guardado||0)){porId[x.id]=x;nuevos++;}});
+        ponMapa(m);
+        var lista=Object.keys(porId).map(function(k){return porId[k];}).sort(function(a,b){return (b.guardado||0)-(a.guardado||0);});
+        desdeNube=true;escribeProyectos(lista);desdeNube=false;
+        lista.forEach(function(x){if(!traidos[x.id])cola["s"+x.id]=function(){return sube(x);};});
+        pintaProyectos();
+        pinta((r.data||[]).length+((r.data||[]).length===1?" proyecto en la nube":" proyectos en la nube")+(nuevos?", "+nuevos+" traído"+(nuevos===1?"":"s")+" a este navegador.":"."));
+        if(Object.keys(cola).length)vacia();else aviso("ok");
+      }).catch(function(e){aviso("error");pinta("No se ha podido conectar con la nube. Los proyectos siguen guardados en este navegador.");try{console.warn("nube",e);}catch(_){}});
+    }
+    $("nube-form").addEventListener("submit",function(ev){
+      ev.preventDefault();var em=$("nube-email").value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){pinta("Escribe un email válido.");$("nube-email").focus();return;}
+      if(!sb){pinta("La nube no está disponible ahora mismo. Los proyectos se guardan en este navegador.");return;}
+      var b=$("nube-enviar");b.disabled=true;b.textContent="Enviando…";
+      sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:VUELTA}}).then(function(r){
+        b.disabled=false;b.textContent="Enviar enlace de acceso";
+        if(r.error){pinta(/rate|limit|seconds/i.test(r.error.message)?"Se han enviado demasiados enlaces seguidos. Espera unos minutos y vuelve a probar.":"No se ha podido enviar el enlace: "+r.error.message);return;}
+        pinta("Te hemos enviado un enlace a "+em+". Ábrelo en este mismo navegador para conectar la nube.");
+      });
+    });
+    $("nube-sinc").addEventListener("click",sincroniza);
+    $("nube-salir").addEventListener("click",function(){if(sb)sb.auth.signOut();});
+    pinta("");
+    var s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+    s.onload=function(){
+      try{sb=window.supabase.createClient(URLN,KEYN);}catch(e){pinta("La nube no está disponible ahora mismo. Los proyectos se guardan en este navegador.");return;}
+      sb.auth.onAuthStateChange(function(ev,ses){
+        var antes=usuario&&usuario.id;usuario=ses&&ses.user||null;pinta("");aviso(usuario?estadoN:"");
+        if(usuario&&usuario.id!==antes)setTimeout(sincroniza,0);
+        if(!usuario){cola={};pinta(ev==="SIGNED_OUT"?"Has salido de la nube. Los proyectos de este navegador se mantienen.":"");}
+      });
+    };
+    s.onerror=function(){pinta("La nube no está disponible ahora mismo. Los proyectos se guardan en este navegador.");};
+    document.head.appendChild(s);
+  })();
 })();
 </script>
 </body>
