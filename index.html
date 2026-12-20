@@ -2207,7 +2207,11 @@ details ul{margin:0;padding-left:18px}details li{margin-top:4px}
       c.className="cinta-nube n-"+est;c.hidden=!usuario||!estado.proyecto;
       c.textContent=est==="guarda"?"Guardando en la nube…":est==="ok"?"Guardado en la nube a las "+horaN:est==="error"?"Error al guardar en la nube: guardado solo en este navegador":"";}
     var _pc=pintaCinta;pintaCinta=function(a){_pc(a);aviso(estadoN);};
-    function pinta(msg){
+    function textoProy(){var e=$("proy-estado");if(!e)return;var t=e.textContent;
+      if(usuario){if(t.indexOf("en este navegador y en la nube")<0)e.textContent=t.replace("se guardan solos en este navegador","se guardan solos en este navegador y en la nube");}
+      else e.textContent=t.replace("en este navegador y en la nube","en este navegador");}
+    var _pp=pintaProyectos;pintaProyectos=function(){_pp();textoProy();};
+    function pinta(msg){textoProy();
       var f=$("nube-form"),d=$("nube-dentro");
       f.hidden=!!usuario;d.hidden=!usuario;
       if(usuario)$("nube-quien").textContent="Nube conectada: "+usuario.email+". Tus proyectos se guardan en el servidor y en este navegador, y puedes abrirlos desde otro ordenador entrando con el mismo email.";
